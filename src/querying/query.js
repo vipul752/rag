@@ -1,10 +1,16 @@
 import { createEmbedding } from "../indexing/createEmbedding.js";
+import { buildContexts } from "./buildContext.js";
 import { relevantChunks } from "./relevantChunks.js";
+import { generateResponse } from "./generateResponse.js";
 
-const query = "when was elon born?";
+const query = "when and where was elon and sam and sundar pichai born?";
 
 const embedding = await createEmbedding([query]);
 
-const releventChunk = await relevantChunks(embedding);
+const relevantChunk = await relevantChunks(embedding);
 
-console.log(releventChunk);
+const context = buildContexts(relevantChunk);
+
+const response = await generateResponse(query, context);
+
+console.log(response);

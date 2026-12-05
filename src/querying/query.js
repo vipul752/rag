@@ -3,7 +3,7 @@ import { buildContexts } from "./buildContext.js";
 import { relevantChunks } from "./relevantChunks.js";
 import { generateResponse } from "./generateResponse.js";
 
-const query = "when and where was elon and sam and sundar pichai born?";
+const query = "when and where was elon  born?";
 
 const embedding = await createEmbedding([query]);
 

@@ -10,7 +10,8 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
     "@qdrant/js-client-rest": "^1.20.0",

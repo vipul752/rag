@@ -5,13 +5,11 @@ import { chunkDocument } from "./indexing/chunkDocument.js";
 import { createEmbedding } from "./indexing/createEmbedding.js";
 import { storeEmbeddings } from "./indexing/storeEmbedding.js";
 
-const filePath = "src/docs/elon.txt";
+const filePath = "src/docs/sam.txt";
 
 const data = await loadDocument(filePath);
 
 const chunks = chunkDocument(data);
-
-
 
 const embeddings = [];
 
@@ -21,4 +19,3 @@ for (const chunk of chunks) {
 }
 
 await storeEmbeddings(filePath, embeddings, chunks);
-

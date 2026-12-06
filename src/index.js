@@ -5,17 +5,16 @@ import { chunkDocument } from "./indexing/chunkDocument.js";
 import { createEmbedding } from "./indexing/createEmbedding.js";
 import { storeEmbeddings } from "./indexing/storeEmbedding.js";
 
-const filePath = "src/docs/sam.txt";
-
-const data = await loadDocument(filePath);
-
-const chunks = chunkDocument(data);
-
-const embeddings = [];
-
-for (const chunk of chunks) {
-  const embedding = await createEmbedding(chunk);
-  embeddings.push(embedding);
+for (const filePath of DOCUMENT_PATHS) {
+  await indexDocuments(filePath);
 }
 
-await storeEmbeddings(filePath, embeddings, chunks);
+async function indexDocuments(filePath) {
+  const data = await loadDocument(filePath);
+
+  const chunks = chunkDocument(data);
+
+  const embeddings = await createEmbedding(chunks);
+
+  await storeEmbeddings(filePath, chunks, embeddings);
+}
